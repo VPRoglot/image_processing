@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анализатор видео контента</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .upload-area {
+            border: 3px dashed #667eea;
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f8f9ff;
+        }
+
+        .upload-area:hover {
+            border-color: #764ba2;
+            background: #f0f2ff;
+            transform: translateY(-2px);
+        }
+
+        .upload-area.dragover {
+            border-color: #764ba2;
+            background: #e8ebf8;
+        }
+
+        .upload-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .upload-area p {
+            color: #666;
+            margin: 10px 0;
+        }
+
+        .upload-area .highlight {
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin-top: 20px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-danger {
+            background: #ff6b6b;
+            color: white;
+            padding: 8px 16px;
+            font-size: 0.9em;
+        }
+
+        .btn-danger:hover {
+            background: #ff5252;
+        }
+
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            display: none;
+        }
+
+        .status.show {
+            display: block;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .progress-container {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .progress-container.show {
+            display: block;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e9ecef;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .progress-text {
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .videos-list {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .video-item {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .video-item:hover {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transform: translateX(2px);
+        }
+
+        .video-info {
+            flex: 1;
+        }
+
+        .video-id {
+            font-weight: bold;
+            color: #333;
+            word-break: break-all;
+            margin-bottom: 5px;
+        }
+
+        .video-meta {
+            font-size: 0.85em;
+            color: #666;
+            margin: 3px 0;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .status-badge.forbidden {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .status-badge.safe {
+            background: #51cf66;
+            color: white;
+        }
+
+        .video-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-details {
+            background: #667eea;
+            color: white;
+            padding: 6px 12px;
+            font-size: 0.85em;
+            border-radius: 4px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-details:hover {
+            background: #764ba2;
+        }
+
+        .results-container {
+            display: none;
+        }
+
+        .results-container.show {
+            display: block;
+        }
+
+        .results-section {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 6px;
+        }
+
+        .results-section h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .detection-item {
+            background: white;
+            padding: 10px;
+            margin: 5px 0;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 15px;
+        }
+
+        .modal-header h2 {
+            color: #333;
+            font-size: 1.5em;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .modal-close:hover {
+            color: #333;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎬 Анализатор видео контента</h1>
+            <p>Проверка видео на предмет запрещённого содержимого</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Upload Section -->
+            <div class="card">
+                <h2>📤 Загрузить видео</h2>
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📁</div>
+                    <p>Перетащите видео сюда или <span class="highlight">выберите файл</span></p>
+                    <p style="font-size: 0.9em; color: #999;">Поддерживаемые форматы: MP4, AVI, MOV, MKV, FLV, WMV</p>
+                    <input type="file" id="fileInput" accept="video/*">
+                </div>
+
+                <div class="status" id="uploadStatus"></div>
+                <div class="progress-container" id="progressContainer">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill">0%</div>
+                    </div>
+                    <div class="progress-text" id="progressText">Инициализация...</div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="card">
+                <h2>📊 Загруженные видео</h2>
+                <div class="videos-list" id="videosList">
+                    <div class="empty-state">
+                        <p>Нет загруженных видео</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed Results Modal -->
+        <div class="modal" id="resultsModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Результаты анализа</h2>
+                    <button class="modal-close" onclick="closeModal()">&times;</button>
+                </div>
+                <div id="modalResults"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const uploadStatus = document.getElementById('uploadStatus');
+        const progressContainer = document.getElementById('progressContainer');
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        const videosList = document.getElementById('videosList');
+        const resultsModal = document.getElementById('resultsModal');
+        const modalResults = document.getElementById('modalResults');
+
+        let currentVideoId = null;
+
+        // Upload area events
+        uploadArea.addEventListener('click', () => fileInput.click());
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                uploadFile(files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                uploadFile(e.target.files[0]);
+            }
+        });
+
+        function uploadFile(file) {
+            const formData = new FormData();
+            formData.append('file', file);
+
+            showStatus('Загрузка видео...', 'info');
+            progressContainer.classList.add('show');
+
+            fetch('/api/upload', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    currentVideoId = data.video_id;
+                    showStatus('Видео загружено, начинается анализ...', 'success');
+                    trackProgress(data.video_id);
+                } else {
+                    showStatus('Ошибка: ' + data.error, 'error');
+                    progressContainer.classList.remove('show');
+                }
+            })
+            .catch(error => {
+                showStatus('Ошибка при загрузке: ' + error.message, 'error');
+                progressContainer.classList.remove('show');
+            });
+        }
+
+        function trackProgress(videoId) {
+            const progressInterval = setInterval(() => {
+                fetch(`/api/progress/${videoId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        const progress = data.progress || 0;
+                        progressFill.style.width = progress + '%';
+                        progressFill.textContent = Math.round(progress) + '%';
+
+                        if (data.status === 'completed') {
+                            clearInterval(progressInterval);
+                            progressText.textContent = 'Анализ завершён!';
+                            showStatus('Анализ завершён успешно!', 'success');
+                            loadVideosList();
+                            setTimeout(() => {
+                                progressContainer.classList.remove('show');
+                            }, 2000);
+                        } else if (data.status === 'error') {
+                            clearInterval(progressInterval);
+                            showStatus('Ошибка анализа: ' + data.error, 'error');
+                            progressContainer.classList.remove('show');
+                        } else {
+                            progressText.textContent = data.status.charAt(0).toUpperCase() + data.status.slice(1) + '...';
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Ошибка при получении прогресса:', error);
+                    });
+            }, 500);
+        }
+
+        function loadVideosList() {
+            fetch('/api/videos')
+                .then(response => response.json())
+                .then(videos => {
+                    if (videos.length === 0) {
+                        videosList.innerHTML = '<div class="empty-state"><p>Нет загруженных видео</p></div>';
+                        return;
+                    }
+
+                    videosList.innerHTML = videos.map(video => {
+                        const date = new Date(video.timestamp).toLocaleString('ru-RU');
+                        const statusBadge = video.forbidden_content_found 
+                            ? '<span class="status-badge forbidden">⚠️ Запрещённое содержимое</span>'
+                            : '<span class="status-badge safe">✓ Безопасно</span>';
+
+                        return `
+                            <div class="video-item">
+                                <div class="video-info">
+                                    <div class="video-id">${video.video_id}</div>
+                                    <div class="video-meta">📅 ${date}</div>
+                                    <div class="video-meta">🎬 Кадров проанализировано: ${video.frames_analyzed}</div>
+                                    <div style="margin-top: 8px;">${statusBadge}</div>
+                                </div>
+                                <div class="video-actions">
+                                    <button class="btn-details" onclick="viewResults('${video.video_id}')">Подробно</button>
+                                    <button class="btn btn-danger" onclick="deleteVideo('${video.video_id}')">Удалить</button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                })
+                .catch(error => console.error('Ошибка при загрузке списка видео:', error));
+        }
+
+        function viewResults(videoId) {
+            fetch(`/api/results/${videoId}`)
+                .then(response => response.json())
+                .then(data => {
+                    displayResults(data);
+                    resultsModal.classList.add('show');
+                })
+                .catch(error => console.error('Ошибка при загрузке результатов:', error));
+        }
+
+        function displayResults(data) {
+            let html = `
+                <div class="results-section">
+                    <h3>📋 Информация о видео</h3>
+                    <div class="detection-item">
+                        <strong>ID видео:</strong> ${data.video_id}<br>
+                        <strong>Время анализа:</strong> ${new Date(data.timestamp).toLocaleString('ru-RU')}<br>
+                        <strong>Кадров проанализировано:</strong> ${data.frames_analyzed}
+                    </div>
+                </div>
+            `;
+
+            if (data.summary) {
+                html += `
+                    <div class="results-section">
+                        <h3>📊 Сводка</h3>
+                        <div class="detection-item">
+                            <strong>Всего кадров:</strong> ${data.summary.total_frames}<br>
+                            <strong>Продолжительность видео:</strong> ${Math.round(data.summary.duration_seconds)}с<br>
+                            <strong>Частота кадров:</strong> ${data.summary.fps.toFixed(2)} FPS
+                        </div>
+                    </div>
+                `;
+
+                if (data.audio_analysis) {
+                    html += `
+                        <div class="results-section">
+                            <h3>🔊 Аудио-анализ</h3>
+                            <div class="detection-item">
+                                <strong>Длительность звука:</strong> ${Math.round(data.audio_analysis.duration_seconds)}с<br>
+                                <strong>RMS:</strong> ${data.audio_analysis.rms.toFixed(4)}<br>
+                                <strong>Пиковая амплитуда:</strong> ${data.audio_analysis.peak.toFixed(4)}<br>
+                                <strong>Активность:</strong> ${(data.audio_analysis.activity_ratio * 100).toFixed(1)}%<br>
+                                <strong>Интерпретация:</strong> ${data.audio_analysis.interpretation}
+                            </div>
+                            ${data.audio_file ? `<audio controls src="${data.audio_file}" style="width:100%;margin-top:10px;"></audio>` : ''}
+                        </div>
+                    `;
+                }
+
+                if (data.summary.forbidden_content) {
+                    html += '<div class="results-section"><h3>🚫 Обнаруженное содержимое</h3>';
+                    for (const [key, count] of Object.entries(data.summary.forbidden_content)) {
+                        if (count > 0) {
+                            const labels = {
+                                'nudity': '🔞 Нагота',
+                                'alcohol': '🍷 Алкоголь',
+                                'tobacco': '🚬 Табак',
+                                'drugs': '💊 Наркотики',
+                                'violence': '⚔️ Насилие',
+                                'weapon': '🔫 Оружие'
+                            };
+                            html += `<div class="detection-item"><strong>${labels[key]}:</strong> ${count} обнаружений</div>`;
+                        }
+                    }
+                    html += '</div>';
+                }
+            }
+
+            if (data.forbidden_detections) {
+                for (const [category, detections] of Object.entries(data.forbidden_detections)) {
+                    if (detections.length > 0) {
+                        const labels = {
+                            'nudity': '🔞 Обнаружения наготы',
+                            'alcohol': '🍷 Обнаружения алкоголя',
+                            'tobacco': '🚬 Обнаружения табака',
+                            'drugs': '💊 Обнаружения наркотиков',
+                            'violence': '⚔️ Обнаружения насилия',
+                            'weapon': '🔫 Обнаружения оружия'
+                        };
+                        html += `<div class="results-section"><h3>${labels[category]}</h3>`;
+                        detections.forEach(detection => {
+                            html += `<div class="detection-item">
+                                <strong>⏱️ ${detection.timestamp.toFixed(2)}s</strong> 
+                                ${detection.object ? `(${detection.object})` : ''} 
+                                - Уверенность: ${(detection.confidence * 100).toFixed(1)}%
+                                ${detection.frame_url ? `<div style="margin-top:12px;"><img src="${detection.frame_url}" alt="Кадр ${detection.frame_index}" style="width:100%;border-radius:10px;max-width:100%;"></div>` : ''}
+                            </div>`;
+                        });
+                        html += '</div>';
+                    }
+                }
+            }
+
+            modalResults.innerHTML = html;
+        }
+
+        function deleteVideo(videoId) {
+            if (!confirm('Вы уверены, что хотите удалить это видео?')) return;
+
+            fetch(`/api/delete/${videoId}`, { method: 'DELETE' })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        showStatus('Видео удалено', 'success');
+                        loadVideosList();
+                    } else {
+                        showStatus('Ошибка при удалении: ' + data.error, 'error');
+                    }
+                })
+                .catch(error => showStatus('Ошибка: ' + error.message, 'error'));
+        }
+
+        function closeModal() {
+            resultsModal.classList.remove('show');
+        }
+
+        function showStatus(message, type) {
+            uploadStatus.textContent = message;
+            uploadStatus.className = `status show ${type}`;
+            if (type !== 'info') {
+                setTimeout(() => {
+                    uploadStatus.classList.remove('show');
+                }, 4000);
+            }
+        }
+
+        // Close modal when clicking outside
+        resultsModal.addEventListener('click', (e) => {
+            if (e.target === resultsModal) {
+                closeModal();
+            }
+        });
+
+        // Load videos on page load
+        window.addEventListener('load', () => {
+            loadVideosList();
+            // Refresh list every 5 seconds
+            setInterval(loadVideosList, 5000);
+        });
+    </script>
+</body>
+</html>

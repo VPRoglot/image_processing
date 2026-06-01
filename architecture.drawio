@@ -1,0 +1,316 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="7j-XaNjfv368aAhH6P1b" name="Страница-1">
+    <mxGraphModel dx="1471" dy="803" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;fontColor=#1a1a2e;" value="Анализатор видео контента — Архитектурная схема" vertex="1">
+          <mxGeometry height="40" width="1054" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="browser_bg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;opacity=40;arcSize=5;" value="" vertex="1">
+          <mxGeometry height="290" width="520" x="30" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="browser_label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontStyle=1;fontColor=#084776;" value="🌐 БРАУЗЕР (index.html)" vertex="1">
+          <mxGeometry height="24" width="300" x="45" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="upload_ui" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;align=center;fontSize=12;fontStyle=1;" value="📤 Загрузка видео&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;drag&amp;amp;drop / выбор файла&lt;br&gt;до 500 МБ&lt;br&gt;MP4, AVI, MOV, MKV, FLV, WMV&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="200" x="50" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="progress_ui" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;align=center;fontSize=12;fontStyle=1;" value="⏳ Прогресс-бар&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;опрос каждые 500мс&lt;br&gt;GET /api/progress/{id}&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="200" x="50" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="videos_ui" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;align=center;fontSize=12;fontStyle=1;" value="📋 Список видео&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;обновление каждые 5 сек&lt;br&gt;GET /api/videos&lt;br&gt;✅ Безопасно / ⚠️ Запрещено&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="220" x="300" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="modal_ui" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;align=center;fontSize=12;fontStyle=1;" value="🔍 Результаты (Modal)&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;GET /api/results/{id}&lt;br&gt;кадры + аудиоплеер&lt;br&gt;DELETE /api/delete/{id}&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="220" x="300" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="flask_bg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;opacity=40;arcSize=5;" value="" vertex="1">
+          <mxGeometry height="500" width="420" x="630" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="flask_label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontStyle=1;fontColor=#1a5c0a;" value="⚙️ Flask-сервер (app.py) — порт 5000" vertex="1">
+          <mxGeometry height="24" width="380" x="645" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="route_upload" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" value="POST /api/upload" vertex="1">
+          <mxGeometry height="36" width="170" x="650" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="route_upload_desc" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;" value="сохранить файл → запуск потока" vertex="1">
+          <mxGeometry height="20" width="200" x="830" y="133" as="geometry" />
+        </mxCell>
+        <mxCell id="route_progress" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" value="GET /api/progress/{id}" vertex="1">
+          <mxGeometry height="36" width="170" x="650" y="171" as="geometry" />
+        </mxCell>
+        <mxCell id="route_progress_desc" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;" value="возврат % выполнения из памяти" vertex="1">
+          <mxGeometry height="20" width="200" x="830" y="179" as="geometry" />
+        </mxCell>
+        <mxCell id="route_results" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" value="GET /api/results/{id}" vertex="1">
+          <mxGeometry height="36" width="170" x="650" y="217" as="geometry" />
+        </mxCell>
+        <mxCell id="route_results_desc" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;" value="читает JSON из results/" vertex="1">
+          <mxGeometry height="20" width="200" x="830" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="route_videos" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" value="GET /api/videos" vertex="1">
+          <mxGeometry height="36" width="170" x="650" y="263" as="geometry" />
+        </mxCell>
+        <mxCell id="route_videos_desc" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;" value="список *_results.json файлов" vertex="1">
+          <mxGeometry height="20" width="200" x="830" y="271" as="geometry" />
+        </mxCell>
+        <mxCell id="route_frames" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" value="GET /api/frames/{id}/{n}" vertex="1">
+          <mxGeometry height="36" width="170" x="650" y="309" as="geometry" />
+        </mxCell>
+        <mxCell id="route_frames_desc" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;" value="отдаёт JPG-кадр из results/frames/" vertex="1">
+          <mxGeometry height="20" width="200" x="830" y="317" as="geometry" />
+        </mxCell>
+        <mxCell id="route_audio" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" value="GET /api/audio/{id}" vertex="1">
+          <mxGeometry height="36" width="170" x="650" y="355" as="geometry" />
+        </mxCell>
+        <mxCell id="route_audio_desc" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;" value="отдаёт WAV из results/audio/" vertex="1">
+          <mxGeometry height="20" width="200" x="830" y="363" as="geometry" />
+        </mxCell>
+        <mxCell id="route_delete" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontSize=11;fontStyle=1;" value="DELETE /api/delete/{id}" vertex="1">
+          <mxGeometry height="36" width="170" x="650" y="401" as="geometry" />
+        </mxCell>
+        <mxCell id="route_delete_desc" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;" value="удаляет файлы + из progress_tracker" vertex="1">
+          <mxGeometry height="20" width="200" x="830" y="409" as="geometry" />
+        </mxCell>
+        <mxCell id="route_health" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" value="GET /api/health" vertex="1">
+          <mxGeometry height="36" width="170" x="650" y="447" as="geometry" />
+        </mxCell>
+        <mxCell id="route_health_desc" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;" value="статус YOLO + classifier загружены?" vertex="1">
+          <mxGeometry height="20" width="200" x="830" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="thread_note" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontStyle=2;" value="threading.Thread (daemon)" vertex="1">
+          <mxGeometry height="50" width="200" x="680" y="495" as="geometry" />
+        </mxCell>
+        <mxCell id="analyzer_bg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;opacity=40;arcSize=5;" value="" vertex="1">
+          <mxGeometry height="490" width="420" x="630" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="analyzer_label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontStyle=1;fontColor=#6d0000;" value="🤖 ContentAnalyzer (фоновый поток)" vertex="1">
+          <mxGeometry height="24" width="380" x="645" y="628" as="geometry" />
+        </mxCell>
+        <mxCell id="extract_frames" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffcccc;strokeColor=#b85450;fontSize=12;fontStyle=1;" value="extract_frames()&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;OpenCV VideoCapture&lt;br&gt;каждый 5-й кадр&lt;br&gt;resize → 640×480&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="170" x="650" y="665" as="geometry" />
+        </mxCell>
+        <mxCell id="extract_audio" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffcccc;strokeColor=#b85450;fontSize=12;fontStyle=1;" value="extract_audio()&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;librosa / ffmpeg&lt;br&gt;WAV моно, 22050 Гц&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="170" x="840" y="665" as="geometry" />
+        </mxCell>
+        <mxCell id="yolo_block" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffcccc;strokeColor=#b85450;fontSize=12;fontStyle=1;" value="detect_objects()&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;YOLOv8n (yolov8n.pt)&lt;br&gt;conf ≥ 0.5&lt;br&gt;bottle → Алкоголь&lt;br&gt;person → доп. анализ&lt;/font&gt;" vertex="1">
+          <mxGeometry height="110" width="170" x="650" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="nsfw_block" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffcccc;strokeColor=#b85450;fontSize=12;fontStyle=1;" value="classify_image()&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;Falconsai/nsfw_image_detection&lt;br&gt;HuggingFace pipeline&lt;br&gt;score ≥ 0.6 → Нагота&lt;br&gt;GPU если доступен&lt;/font&gt;" vertex="1">
+          <mxGeometry height="110" width="170" x="860" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="audio_analysis" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffcccc;strokeColor=#b85450;fontSize=12;fontStyle=1;" value="analyze_audio()&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;RMS, пиковая амплитуда&lt;br&gt;activity_ratio&lt;br&gt;интерпретация звука&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="170" x="745" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="save_frame" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontSize=11;" value="save_frame()&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;сохраняет JPG при обнаружении&lt;br&gt;запрещённого контента&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="170" x="650" y="1050" as="geometry" />
+        </mxCell>
+        <mxCell id="json_result" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontSize=11;" value="Сохранение JSON-результата&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;results/{video_id}_results.json&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="170" x="840" y="1050" as="geometry" />
+        </mxCell>
+        <mxCell id="storage_bg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;opacity=40;arcSize=5;" value="" vertex="1">
+          <mxGeometry height="380" width="520" x="30" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="storage_label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontStyle=1;fontColor=#4a0072;" value="💾 Хранилище (диск)" vertex="1">
+          <mxGeometry height="24" width="300" x="45" y="428" as="geometry" />
+        </mxCell>
+        <mxCell id="uploads_folder" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" value="📁 uploads/&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;20240601_120000_video.mp4&lt;br&gt;загруженные видеофайлы&lt;br&gt;до 500 МБ каждый&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="200" x="50" y="465" as="geometry" />
+        </mxCell>
+        <mxCell id="results_folder" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" value="📁 results/&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;{video_id}_results.json&lt;br&gt;все результаты анализа&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="200" x="300" y="465" as="geometry" />
+        </mxCell>
+        <mxCell id="frames_folder" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" value="📁 results/frames/&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;{video_id}_frame_42.jpg&lt;br&gt;кадры с запрещённым контентом&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="200" x="50" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="audio_folder" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" value="📁 results/audio/&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;{video_id}.wav&lt;br&gt;извлечённое аудио&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="200" x="300" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="model_file" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="🧠 yolov8n.pt&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;веса YOLOv8 nano&lt;br&gt;загружается при старте&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="180" x="170" y="715" as="geometry" />
+        </mxCell>
+        <mxCell id="docker_bg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;opacity=20;arcSize=5;dashed=1;" value="" vertex="1">
+          <mxGeometry height="290" width="520" x="30" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="docker_label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontStyle=1;fontColor=#084776;" value="🐳 Docker (Dockerfile + docker-compose.yml)" vertex="1">
+          <mxGeometry height="24" width="450" x="45" y="828" as="geometry" />
+        </mxCell>
+        <mxCell id="docker_info" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="python:3.10-slim&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;порт 5000:5000&lt;br&gt;volumes: uploads/ + results/&lt;br&gt;healthcheck: GET /api/health каждые 30с&lt;br&gt;restart: unless-stopped&lt;/font&gt;" vertex="1">
+          <mxGeometry height="110" width="220" x="50" y="865" as="geometry" />
+        </mxCell>
+        <mxCell id="libs_info" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="📦 Ключевые зависимости&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;flask, flask-cors&lt;br&gt;opencv-python&lt;br&gt;torch, torchvision&lt;br&gt;ultralytics (YOLO)&lt;br&gt;transformers (HuggingFace)&lt;br&gt;librosa, soundfile, imageio-ffmpeg&lt;/font&gt;" vertex="1">
+          <mxGeometry height="150" width="220" x="300" y="865" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow_upload" edge="1" parent="1" source="upload_ui" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#6c8ebf;fontStyle=1;fontSize=10;" target="route_upload" value="POST /api/upload">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="280" y="175" />
+              <mxPoint x="280" y="60" />
+              <mxPoint x="610" y="60" />
+              <mxPoint x="610" y="143" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow_progress" edge="1" parent="1" source="progress_ui" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#6c8ebf;fontStyle=1;fontSize=10;" target="route_progress" value="GET /api/progress">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="280" y="295" />
+              <mxPoint x="280" y="370" />
+              <mxPoint x="630" y="370" />
+              <mxPoint x="630" y="189" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow_videos" edge="1" parent="1" source="videos_ui" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#6c8ebf;fontStyle=1;fontSize=10;" target="route_videos" value="GET /api/videos">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="560" y="175" />
+              <mxPoint x="560" y="281" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow_modal_results" edge="1" parent="1" source="modal_ui" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#6c8ebf;fontStyle=1;fontSize=10;" target="route_results" value="GET /api/results">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="620" y="295" />
+              <mxPoint x="620" y="235" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow_thread" edge="1" parent="1" source="thread_note" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#b85450;fontStyle=1;fontSize=11;" target="extract_frames" value="запуск потока">
+          <mxGeometry relative="1" x="-0.3333" y="70" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow_thread2" edge="1" parent="1" source="thread_note" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#b85450;" target="extract_audio" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow_frames_yolo" edge="1" parent="1" source="extract_frames" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#b85450;fontSize=10;" target="yolo_block" value="кадры">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow_frames_nsfw" edge="1" parent="1" source="extract_frames" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#b85450;fontSize=10;" target="nsfw_block" value="кадры">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow_audio_analyze" edge="1" parent="1" source="extract_audio" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#b85450;fontSize=10;" target="audio_analysis" value="аудио данные">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="830" y="755" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow_yolo_save" edge="1" parent="1" source="yolo_block" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#d6b656;fontSize=10;" target="save_frame" value="запрещённый кадр">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow_nsfw_json" edge="1" parent="1" source="nsfw_block" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#d6b656;fontSize=10;" target="json_result" value="результат">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="980" y="910" />
+              <mxPoint x="980" y="1040" />
+              <mxPoint x="925" y="1040" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow_audio_json" edge="1" parent="1" source="audio_analysis" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#d6b656;" target="json_result" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow_save_uploads" edge="1" parent="1" source="route_upload" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#9673a6;fontSize=10;" target="uploads_folder" value="сохраняет файл">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600" y="143" />
+              <mxPoint x="600" y="390" />
+              <mxPoint x="280" y="390" />
+              <mxPoint x="280" y="510" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow_save_json" edge="1" parent="1" source="json_result" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#9673a6;fontSize=10;" target="results_folder" value="JSON результат">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="830" y="1070" />
+              <mxPoint x="830" y="1140" />
+              <mxPoint x="590" y="1140" />
+              <mxPoint x="590" y="510" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow_save_frames" edge="1" parent="1" source="save_frame" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#9673a6;fontSize=10;" target="frames_folder" value="JPG кадры">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="650" y="1160" />
+              <mxPoint x="570" y="1160" />
+              <mxPoint x="570" y="810" />
+              <mxPoint x="10" y="810" />
+              <mxPoint x="10" y="635" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow_save_audio" edge="1" parent="1" source="extract_audio" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#9673a6;fontSize=10;" target="audio_folder" value="WAV аудио">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1020" y="710" />
+              <mxPoint x="1020" y="590" />
+              <mxPoint x="530" y="590" />
+              <mxPoint x="530" y="635" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow_model_load" edge="1" parent="1" source="yolo_block" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#d6b656;dashed=1;fontSize=10;" target="model_file" value="загрузка весов">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="735" y="920" />
+              <mxPoint x="580" y="920" />
+              <mxPoint x="580" y="705" />
+              <mxPoint x="260" y="705" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend_bg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;opacity=50;" value="" vertex="1">
+          <mxGeometry height="200" width="220" x="1130" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontStyle=1;fontSize=13;" value="Легенда" vertex="1">
+          <mxGeometry height="24" width="220" x="1130" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="leg1" parent="1" style="fillColor=#dae8fc;strokeColor=#6c8ebf;" value="" vertex="1">
+          <mxGeometry height="16" width="24" x="1145" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="leg1t" parent="1" style="text;html=1;fontSize=11;" value="Браузер / Frontend" vertex="1">
+          <mxGeometry height="20" width="160" x="1175" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="leg2" parent="1" style="fillColor=#d5e8d4;strokeColor=#82b366;" value="" vertex="1">
+          <mxGeometry height="16" width="24" x="1145" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="leg2t" parent="1" style="text;html=1;fontSize=11;" value="Flask API" vertex="1">
+          <mxGeometry height="20" width="160" x="1175" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="leg3" parent="1" style="fillColor=#f8cecc;strokeColor=#b85450;" value="" vertex="1">
+          <mxGeometry height="16" width="24" x="1145" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="leg3t" parent="1" style="text;html=1;fontSize=11;" value="AI / Анализ" vertex="1">
+          <mxGeometry height="20" width="160" x="1175" y="174" as="geometry" />
+        </mxCell>
+        <mxCell id="leg4" parent="1" style="fillColor=#e1d5e7;strokeColor=#9673a6;" value="" vertex="1">
+          <mxGeometry height="16" width="24" x="1145" y="204" as="geometry" />
+        </mxCell>
+        <mxCell id="leg4t" parent="1" style="text;html=1;fontSize=11;" value="Хранилище (диск)" vertex="1">
+          <mxGeometry height="20" width="160" x="1175" y="202" as="geometry" />
+        </mxCell>
+        <mxCell id="leg5" parent="1" style="fillColor=#fff2cc;strokeColor=#d6b656;" value="" vertex="1">
+          <mxGeometry height="16" width="24" x="1145" y="232" as="geometry" />
+        </mxCell>
+        <mxCell id="leg5t" parent="1" style="text;html=1;fontSize=11;" value="Файлы моделей / Docker" vertex="1">
+          <mxGeometry height="20" width="160" x="1175" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="flow_bg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;opacity=50;" value="" vertex="1">
+          <mxGeometry height="410" width="220" x="1130" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="flow_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontStyle=1;fontSize=13;" value="Поток данных" vertex="1">
+          <mxGeometry height="24" width="220" x="1130" y="308" as="geometry" />
+        </mxCell>
+        <mxCell id="flow_steps" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=10;whiteSpace=wrap;" value="1. Пользователь загружает видео&lt;br&gt;&lt;br&gt;2. Flask сохраняет в uploads/&lt;br&gt;&lt;br&gt;3. Запускается фоновый поток&lt;br&gt;&lt;br&gt;4. OpenCV извлекает каждый&lt;br&gt;5-й кадр (640×480)&lt;br&gt;&lt;br&gt;5. librosa/ffmpeg извлекает&lt;br&gt;моно аудио (WAV)&lt;br&gt;&lt;br&gt;6. Каждый кадр → YOLO&lt;br&gt;(бутылки, люди и т.д.)&lt;br&gt;&lt;br&gt;7. Каждый кадр → NSFW&lt;br&gt;классификатор&lt;br&gt;&lt;br&gt;8. Подозрительные кадры&lt;br&gt;сохраняются как JPG&lt;br&gt;&lt;br&gt;9. Аудио анализируется:&lt;br&gt;RMS, peak, activity&lt;br&gt;&lt;br&gt;10. Результат → JSON на диск&lt;br&gt;&lt;br&gt;11. UI получает результат&lt;br&gt;и показывает отчёт" vertex="1">
+          <mxGeometry height="360" width="200" x="1140" y="335" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
